@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Domain and application services. Deliberately has no package or framework references. -->
+  <PropertyGroup>
+    <RootNamespace>Linkly.Core</RootNamespace>
+  </PropertyGroup>
+
+</Project>

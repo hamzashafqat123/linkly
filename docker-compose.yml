@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: linkly
+      POSTGRES_USER: linkly
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - linkly-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U linkly -d linkly"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8201:8201"
+    environment:
+      Database__Provider: Postgres
+      Database__ConnectionString: Host=db;Port=5432;Database=linkly;Username=linkly;Password=${POSTGRES_PASSWORD}
+      Database__MigrateOnStartup: "true"
+      Seed__OnStartup: ${LINKLY_SEED_DEMO:-true}
+      Seed__DemoApiKey: ${LINKLY_DEMO_API_KEY:-}
+      Seed__ExposeDemoKey: ${LINKLY_EXPOSE_DEMO_KEY:-false}
+
+volumes:
+  linkly-data:

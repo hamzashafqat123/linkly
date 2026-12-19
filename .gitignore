@@ -1,0 +1,27 @@
+# Build output
+bin/
+obj/
+publish/
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+
+# Test results / coverage
+TestResults/
+coverage*.xml
+*.coverage
+
+# Local databases
+*.db
+*.db-shm
+*.db-wal
+
+# Secrets
+.env
+appsettings.*.local.json
+
+# OS
+Thumbs.db
+.DS_Store
